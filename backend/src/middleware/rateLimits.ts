@@ -1,4 +1,4 @@
-import rateLimit from 'express-rate-limit';
+import { rateLimit } from 'express-rate-limit';
 import type { AuditLog } from '../audit/auditLog.js';
 import type { AppEnv } from '../config/env.js';
 

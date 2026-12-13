@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Deploy static frontend build and restart PM2 backend on Raspberry Pi 5 (Ubuntu 24.04).
-# Prerequisites: Node 20, PM2, nginx, built artifacts in ./dist on the build machine
+# Prerequisites: Node 26, PM2, nginx, built artifacts in ./dist on the build machine
 # or build on-device. Adjust paths to match your server layout.
 
 FRONTEND_SRC="${1:-../frontend/dist}"

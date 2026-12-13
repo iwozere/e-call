@@ -12,6 +12,6 @@
     "build": "npm run build --workspace=backend && npm run build --workspace=frontend"
   },
   "devDependencies": {
-    "concurrently": "^9.1.0"
+    "concurrently": "^10.1.0"
   }
 }

@@ -13,7 +13,7 @@ This guide deploys **only the 1:1 P2P stack**: React SPA, Express API, and Socke
 - **Docker Compose** with `restart: unless-stopped` on **backend** and **nginx**
 - **Optional** **`cloudflared`** in the same file (Compose **`tunnel`** profile) if you do **not** run the tunnel elsewhere
 - **TLS** at Cloudflare (or another edge) via your tunnel; nginx listens on **HTTP port 80** inside the stack
-- **ARM64**-compatible images (`node:20-bookworm-slim`, `nginx:alpine`, `cloudflared`)
+- **ARM64**-compatible images (`node:26-bookworm-slim`, `nginx:alpine`, `cloudflared`)
 
 ---
 
@@ -22,7 +22,7 @@ This guide deploys **only the 1:1 P2P stack**: React SPA, Express API, and Socke
 - Raspberry Pi 5 with **Ubuntu 24.04** (or similar) and **Docker Engine** + **Docker Compose v2**
 - A **Cloudflare**-managed DNS zone (or another way to get HTTPS to the Pi)
 - A **tunnel or reverse proxy** that forwards public **`https://call.<your-domain>`** to this stack’s nginx (see [§3](#3-cloudflare-tunnel))
-- On a dev PC (or the Pi): **Node.js 20** + **npm** to build the frontend once (or build on the Pi)
+- On a dev PC (or the Pi): **Node.js 26** + **npm** to build the frontend once (or build on the Pi)
 
 ---
 

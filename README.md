@@ -4,7 +4,7 @@ Browser video calls by link: React + Vite frontend, Express + Socket.io backend,
 
 ## Prerequisites
 
-- Node.js 20 LTS
+- Node.js 26 LTS
 - npm
 - Docker Desktop (optional, for LiveKit via `infra/docker-compose.yml`)
 

@@ -85,8 +85,8 @@ Media traffic must flow:
 
 | Component | Purpose | Recommended technology |
 |---|---|---|
-| Frontend SPA | UI, local media access, room screen, participant rendering, share/copy room link | React 18 + TypeScript + Vite |
-| Backend API | Room creation, room lookup, join logic, token generation | Node.js 20 + Express |
+| Frontend SPA | UI, local media access, room screen, participant rendering, share/copy room link | React 19 + TypeScript + Vite |
+| Backend API | Room creation, room lookup, join logic, token generation | Node.js 26 + Express |
 | Realtime signaling | Exchange SDP/ICE messages for P2P mode | Socket.io |
 | SFU server | Group media forwarding | LiveKit |
 | Reverse proxy | HTTPS, routing, WebSocket proxying | Nginx |
@@ -580,7 +580,7 @@ The implementation must be easy to run locally on Windows 11.
 
 ### Required tools
 
-- Node.js 20 LTS
+- Node.js 26 LTS
 - npm or pnpm
 - Docker Desktop
 - Git

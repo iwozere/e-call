@@ -23,7 +23,7 @@ export function createRoomsRouter(
     }
   });
 
-  r.get('/rooms/:roomId', async (req: Request, res: Response, next: NextFunction) => {
+  r.get('/rooms/:roomId', async (req: Request<{ roomId: string }>, res: Response, next: NextFunction) => {
     try {
       const { roomId } = req.params;
       if (!isValidRoomId(roomId)) {
@@ -50,7 +50,7 @@ export function createRoomsRouter(
     }
   });
 
-  r.post('/rooms/:roomId/join-token', rateLimits.joinToken, async (req: Request, res: Response, next: NextFunction) => {
+  r.post('/rooms/:roomId/join-token', rateLimits.joinToken, async (req: Request<{ roomId: string }>, res: Response, next: NextFunction) => {
     try {
       const { roomId } = req.params;
       if (!isValidRoomId(roomId)) {

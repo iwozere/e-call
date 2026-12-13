@@ -4,7 +4,7 @@
 # linux/arm64 (Raspberry Pi 5):
 #   docker build --platform linux/arm64 -f backend/Dockerfile -t ecall-backend .
 
-FROM node:20-bookworm-slim AS deps
+FROM node:26-bookworm-slim AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY backend/package.json ./backend/
@@ -15,7 +15,7 @@ COPY backend/tsconfig.json ./backend/
 COPY backend/src ./backend/src
 RUN npm run build -w backend
 
-FROM node:20-bookworm-slim AS runner
+FROM node:26-bookworm-slim AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 COPY package.json package-lock.json ./
