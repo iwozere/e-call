@@ -24,7 +24,8 @@ export function createApp(
   const { roomService, logger, audit } = deps;
   const app = express();
   if (env.trustProxy) {
-    app.set('trust proxy', true);
+    // Exactly one proxy (nginx) sits in front of the API; trusting more lets clients spoof their IP.
+    app.set('trust proxy', 1);
   }
   app.use(
     cors({

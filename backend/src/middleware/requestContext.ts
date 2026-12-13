@@ -1,7 +1,7 @@
 import type { NextFunction, Request, Response } from 'express';
 import { nanoid } from 'nanoid';
 import type { AppEnv } from '../config/env.js';
-import { clientIpFromReq, hashClientIp } from '../util/ipHash.js';
+import { hashClientIp } from '../util/ipHash.js';
 
 export function requestContextMiddleware(env: AppEnv) {
   return (req: Request, res: Response, next: NextFunction): void => {
@@ -11,12 +11,8 @@ export function requestContextMiddleware(env: AppEnv) {
     req.requestId = requestId;
     res.setHeader('X-Request-Id', requestId);
 
-    const ip = clientIpFromReq(
-      req,
-      env.trustProxy,
-      req.headers['x-forwarded-for'] as string | string[] | undefined
-    );
-    req.sourceIpHash = hashClientIp(ip, env.auditIpSalt);
+    // req.ip already honours the app's 'trust proxy' setting, so audit logs and rate limits agree.
+    req.sourceIpHash = hashClientIp(req.ip, env.auditIpSalt);
 
     const ua = req.headers['user-agent'];
     req.userAgent = typeof ua === 'string' ? ua : undefined;

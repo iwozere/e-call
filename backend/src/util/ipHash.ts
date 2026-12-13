@@ -15,32 +15,21 @@ export function hashClientIp(ip: string | undefined, salt: string | undefined): 
   return h.digest('hex').slice(0, 32);
 }
 
-export function clientIpFromReq(
-  req: { ip?: string; socket?: { remoteAddress?: string } },
-  trustProxy: boolean,
-  xForwardedFor?: string | string[]
-): string | undefined {
-  if (trustProxy && xForwardedFor) {
-    const raw = Array.isArray(xForwardedFor) ? xForwardedFor[0] : xForwardedFor;
-    const first = raw.split(',')[0]?.trim();
-    if (first) return first;
-  }
-  if (req.ip && req.ip !== '') return req.ip;
-  return req.socket?.remoteAddress;
-}
-
 type HandshakeLike = {
   address?: string;
   headers: IncomingHttpHeaders;
 };
 
-/** Remote address for Socket.IO handshake (respects TRUST_PROXY for X-Forwarded-For). */
+/**
+ * Remote address for Socket.IO handshake. With TRUST_PROXY, uses the last X-Forwarded-For entry
+ * (the one added by our own proxy), matching Express's 'trust proxy' = 1.
+ */
 export function clientIpFromHandshake(handshake: HandshakeLike, trustProxy: boolean): string | undefined {
   const xff = handshake.headers['x-forwarded-for'];
   if (trustProxy && xff) {
-    const raw = Array.isArray(xff) ? xff[0] : xff;
-    const first = raw.split(',')[0]?.trim();
-    if (first) return first;
+    const raw = Array.isArray(xff) ? xff.join(',') : xff;
+    const last = raw.split(',').at(-1)?.trim();
+    if (last) return last;
   }
   return handshake.address;
 }

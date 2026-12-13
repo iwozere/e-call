@@ -166,8 +166,12 @@ export function useP2PCall({
       }
     };
 
-    const onParticipantJoined = (p: { participantId: string }) => {
+    const onParticipantJoined = (p: { participantId: string; displayName: string }) => {
       if (p.participantId === participantId) return;
+      setParticipants((prev) => [
+        ...prev.filter((x) => x.participantId !== p.participantId),
+        { participantId: p.participantId, displayName: p.displayName, joinedAt: Date.now() },
+      ]);
       void negotiate(participantId, p.participantId, socket);
     };
 
